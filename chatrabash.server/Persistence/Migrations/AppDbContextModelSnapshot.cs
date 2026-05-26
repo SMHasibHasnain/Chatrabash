@@ -57,6 +57,55 @@ namespace Persistence.Migrations
                     b.ToTable("ActivityLogs");
                 });
 
+            modelBuilder.Entity("Domain.Complaint", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("BoarderId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("HostelId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ManagerResponse")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("ResolvedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("RespondedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BoarderId");
+
+                    b.HasIndex("HostelId", "Status");
+
+                    b.ToTable("Complaints");
+                });
+
             modelBuilder.Entity("Domain.District", b =>
                 {
                     b.Property<int>("Id")
@@ -254,6 +303,52 @@ namespace Persistence.Migrations
                     b.ToTable("ManagerPlatformPayments");
                 });
 
+            modelBuilder.Entity("Domain.MarketplaceAd", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Condition")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("HostelId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("Price")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("SellerId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SellerId");
+
+                    b.HasIndex("HostelId", "Status");
+
+                    b.ToTable("MarketplaceAds");
+                });
+
             modelBuilder.Entity("Domain.MonthlyBill", b =>
                 {
                     b.Property<string>("Id")
@@ -357,6 +452,9 @@ namespace Persistence.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("TEXT");
 
+                    b.Property<decimal?>("EstimatedMonthlyCost")
+                        .HasColumnType("TEXT");
+
                     b.Property<int>("FloorNo")
                         .HasColumnType("INTEGER");
 
@@ -376,9 +474,6 @@ namespace Persistence.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<decimal>("MonthlyRent")
-                        .HasColumnType("TEXT");
-
-                    b.Property<decimal?>("EstimatedMonthlyCost")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("RoomNumber")
@@ -677,6 +772,25 @@ namespace Persistence.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("Domain.Complaint", b =>
+                {
+                    b.HasOne("Domain.User", "Boarder")
+                        .WithMany()
+                        .HasForeignKey("BoarderId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Domain.Hostel", "Hostel")
+                        .WithMany()
+                        .HasForeignKey("HostelId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Boarder");
+
+                    b.Navigation("Hostel");
+                });
+
             modelBuilder.Entity("Domain.District", b =>
                 {
                     b.HasOne("Domain.Division", "Division")
@@ -730,6 +844,25 @@ namespace Persistence.Migrations
                         .IsRequired();
 
                     b.Navigation("Hostel");
+                });
+
+            modelBuilder.Entity("Domain.MarketplaceAd", b =>
+                {
+                    b.HasOne("Domain.Hostel", "Hostel")
+                        .WithMany()
+                        .HasForeignKey("HostelId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Domain.User", "Seller")
+                        .WithMany()
+                        .HasForeignKey("SellerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Hostel");
+
+                    b.Navigation("Seller");
                 });
 
             modelBuilder.Entity("Domain.MonthlyBill", b =>

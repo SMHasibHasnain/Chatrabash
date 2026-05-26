@@ -19,12 +19,20 @@ export function parseJwt(token) {
 const ROLE_CLAIM =
   "http://schemas.microsoft.com/ws/2008/06/identity/claims/role";
 
+const NAMEID_CLAIM =
+  "http://schemas.microsoft.com/ws/2008/06/identity/claims/nameidentifier";
+
 export function getRolesFromPayload(payload) {
   if (!payload) return [];
   const r = payload.role ?? payload[ROLE_CLAIM];
   if (Array.isArray(r)) return r;
   if (typeof r === "string" && r) return [r];
   return [];
+}
+
+export function getUserIdFromStorage() {
+  const p = parseJwt(localStorage.getItem("token"));
+  return p?.nameid ?? p?.[NAMEID_CLAIM] ?? p?.sub ?? null;
 }
 
 export function getRolesFromStorage() {

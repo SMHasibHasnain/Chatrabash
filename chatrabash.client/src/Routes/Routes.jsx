@@ -16,7 +16,6 @@ import UpdateRoom from "../Manager's End/Pages/UpdateRoom";
 import ManagerBillingPage from "../Pages/dashboard/ManagerBillingPage";
 import BoarderOverviewPage from "../Pages/dashboard/BoarderOverviewPage";
 import BoarderBillsPage from "../Pages/dashboard/BoarderBillsPage";
-import PlaceholderPage from "../Pages/PlaceholderPage";
 import HostelRegisterPage from "../Pages/HostelRegisterPage";
 import AdminDashboardPage from "../Pages/admin/AdminDashboardPage";
 import AdminHostelsPage from "../Pages/admin/AdminHostelsPage";
@@ -27,6 +26,10 @@ import ManagerLogsPage from "../Pages/dashboard/ManagerLogsPage";
 import ManagerBoardersPage from "../Pages/dashboard/ManagerBoardersPage";
 import ManagerSettingsPage from "../Pages/dashboard/ManagerSettingsPage";
 import BoarderSettingsPage from "../Pages/dashboard/BoarderSettingsPage";
+import ManagerMarketplacePage from "../Pages/dashboard/ManagerMarketplacePage";
+import BoarderMarketplacePage from "../Pages/dashboard/BoarderMarketplacePage";
+import ManagerComplaintsPage from "../Pages/dashboard/ManagerComplaintsPage";
+import BoarderComplaintsPage from "../Pages/dashboard/BoarderComplaintsPage";
 
 const Routes = createBrowserRouter([
   { path: "/", element: <MainLayout /> },
@@ -60,6 +63,8 @@ const Routes = createBrowserRouter([
       { path: "update-rooms/:id", Component: UpdateRoom },
       { path: "boarders", Component: ManagerBoardersPage },
       { path: "billing", Component: ManagerBillingPage },
+      { path: "marketplace", Component: ManagerMarketplacePage },
+      { path: "complaints", Component: ManagerComplaintsPage },
       { path: "manager-logs", Component: ManagerLogsPage },
       { path: "manager-settings", Component: ManagerSettingsPage },
       { path: "admin", Component: AdminDashboardPage },
@@ -69,9 +74,10 @@ const Routes = createBrowserRouter([
       { path: "admin/settings", Component: AdminSettingsPage },
       { path: "boarder", Component: BoarderOverviewPage },
       { path: "boarder/bills", Component: BoarderBillsPage },
+      { path: "boarder/marketplace", Component: BoarderMarketplacePage },
       {
         path: "boarder/complaints",
-        element: <PlaceholderPage title="অভিযোগ বক্স" hint="টিকিটিং সিস্টেম API সংযোগের পর এখানে দেখাবে।" />,
+        Component: BoarderComplaintsPage,
       },
       { path: "boarder/settings", Component: BoarderSettingsPage },
       { path: "studentDashboard", element: <Navigate to="/home/boarder" replace /> },

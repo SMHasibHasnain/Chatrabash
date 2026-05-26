@@ -30,7 +30,14 @@ public partial class Program
         });
 
         builder.Services.Configure<RouteOptions>(o => o.LowercaseUrls = true);
-        builder.Services.AddControllers();
+        builder.Services.AddControllers()
+            .AddJsonOptions(opt =>
+            {
+                // Serialize/accept enums (e.g. MarketplaceAd Status & Condition) as
+                // their string names instead of integers.
+                opt.JsonSerializerOptions.Converters.Add(
+                    new System.Text.Json.Serialization.JsonStringEnumConverter());
+            });
         builder.Services.AddDbContext<AppDbContext>(opt =>
         {
             opt.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection"));

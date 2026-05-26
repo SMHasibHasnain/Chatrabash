@@ -12,6 +12,7 @@ import {
   Home,
   ScrollText,
   Shield,
+  Store,
 } from "lucide-react";
 import { clearSession, getRolesFromStorage, parseJwt } from "../lib/auth";
 import BrandLogo from "../Components/BrandLogo";
@@ -141,6 +142,14 @@ export default function AppSidebar({ mobileOpen = false, onCloseMobile }) {
               <CreditCard className="h-5 w-5 shrink-0 opacity-90" />
               বিলিং ও পেমেন্ট
             </NavLink>
+            <NavLink to="/home/marketplace" className={itemClass}>
+              <Store className="h-5 w-5 shrink-0 opacity-90" />
+              মার্কেটপ্লেস
+            </NavLink>
+            <NavLink to="/home/complaints" className={itemClass}>
+              <MessageSquareWarning className="h-5 w-5 shrink-0 opacity-90" />
+              অভিযোগ ব্যবস্থাপনা
+            </NavLink>
             <NavLink to="/home/manager-logs" className={itemClass}>
               <ScrollText className="h-5 w-5 shrink-0 opacity-90" />
               লগ
@@ -161,6 +170,10 @@ export default function AppSidebar({ mobileOpen = false, onCloseMobile }) {
             <NavLink to="/home/boarder/bills" className={itemClass}>
               <CreditCard className="h-5 w-5 shrink-0 opacity-90" />
               আমার বিল ও পেমেন্ট
+            </NavLink>
+            <NavLink to="/home/boarder/marketplace" className={itemClass}>
+              <Store className="h-5 w-5 shrink-0 opacity-90" />
+              মার্কেটপ্লেস
             </NavLink>
             <NavLink to="/home/boarder/complaints" className={itemClass}>
               <MessageSquareWarning className="h-5 w-5 shrink-0 opacity-90" />

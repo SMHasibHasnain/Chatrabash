@@ -20,6 +20,8 @@ public class AppDbContext(DbContextOptions options) : IdentityDbContext<User>(op
     public DbSet<ActivityLog> ActivityLogs { get; set; }
     public DbSet<HostelReview> HostelReviews { get; set; }
     public DbSet<ManagerPlatformPayment> ManagerPlatformPayments { get; set; }
+    public DbSet<MarketplaceAd> MarketplaceAds { get; set; }
+    public DbSet<Complaint> Complaints { get; set; }
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -27,5 +29,40 @@ public class AppDbContext(DbContextOptions options) : IdentityDbContext<User>(op
         builder.Entity<HostelReview>()
             .HasIndex(r => new { r.UserId, r.HostelId })
             .IsUnique();
+
+        builder.Entity<MarketplaceAd>(b =>
+        {
+            // Speeds up the two hot queries: tenant browse and moderation queue.
+            b.HasIndex(a => new { a.HostelId, a.Status });
+
+            // Restrict so deleting a hostel/boarder never silently cascades away
+            // ads. Managers remove ads explicitly via the DeleteAd command, and
+            // Restrict also avoids the multiple-cascade-path conflict between the
+            // Hostel and Seller foreign keys.
+            b.HasOne(a => a.Seller)
+                .WithMany()
+                .HasForeignKey(a => a.SellerId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            b.HasOne(a => a.Hostel)
+                .WithMany()
+                .HasForeignKey(a => a.HostelId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        builder.Entity<Complaint>(b =>
+        {
+            b.HasIndex(c => new { c.HostelId, c.Status });
+
+            b.HasOne(c => c.Boarder)
+                .WithMany()
+                .HasForeignKey(c => c.BoarderId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            b.HasOne(c => c.Hostel)
+                .WithMany()
+                .HasForeignKey(c => c.HostelId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
     }
 }
