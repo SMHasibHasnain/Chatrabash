@@ -208,7 +208,7 @@ This project is proudly developed as a Capstone Project for the B.Sc. in Softwar
 
 <div align="center">
 
-| S. M. Hasib Hasnain | Nusrat Jahan Raisa | Usama Akif Hossain Ador |
+| [S. M. Hasib Hasnain](https://hasibhasnain.com) | Nusrat Jahan Raisa | Usama Akif Hossain Ador |
 | :---: | :---: | :---: |
 | **Backend**, **Ui/Ux Design**, **Deployment** | **Frontend** | **Frontend**, **Testing** |
 | [![GitHub](https://img.shields.io/badge/GitHub-100000?style=flat&logo=github&logoColor=white)](https://github.com/SMHasibHasnain) | [![GitHub](https://img.shields.io/badge/GitHub-100000?style=flat&logo=github&logoColor=white)](https://github.com/NusratJahanRaisa) | [![GitHub](https://img.shields.io/badge/GitHub-100000?style=flat&logo=github&logoColor=white)](https://github.com/usama-akif-hossain) |
@@ -225,7 +225,3 @@ Licensed under the [MIT License](LICENSE) © 2026 Chatrabash Team.
 
 </div>
 
----
-
-Built by [S M Hasib Hasnain](https://hasibhasnain.com) — junior backend developer in Dhaka.
-More of my writing: [hasibhasnain.com/writing](https://hasibhasnain.com/writing/)
