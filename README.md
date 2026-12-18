@@ -224,3 +224,8 @@ Licensed under the [MIT License](LICENSE) © 2026 Chatrabash Team.
 *Crafted with code and dedication.* 🚀
 
 </div>
+
+---
+
+Built by [S M Hasib Hasnain](https://hasibhasnain.com) — junior backend developer in Dhaka.
+More of my writing: [hasibhasnain.com/writing](https://hasibhasnain.com/writing/)
